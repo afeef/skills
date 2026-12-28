@@ -10,7 +10,7 @@ These bind every session. Propose changes in a PR; the owner decides.
 2. **Use the confirmed defaults in `docs/stack.md` without re-asking.** Ask the owner only for overrides or genuinely non-default/project-specific tools, libraries, or services (give options and a pick, then log confirmed choices in `docs/stack.md`).
 3. Every milestone starts with `blueprint`: approved E2E clickable mockup in `web/` -> Playwright screenshots in `docs/mockups/` -> screenshot-backed backlog issues + `<M>-INT`.
 4. Per-issue implementation follows the workflow confirmed in `docs/stack.md` (e.g., **Superpowers** starting from `superpowers:brainstorming` through its full flow, **SpecKit**, or another owner-approved workflow). Every workflow must still produce an approved spec, draft PR, automated tests, and passing `make check`.
-5. Lanes send questions to the meta session. It answers from docs or escalates to the owner.
+5. **Meta session orchestrates parallel lanes:** A dedicated meta session dispatches unblocked independent issues in parallel worker lanes (in dependency waves, one isolated worktree/branch/PR per issue) and never writes feature code directly. When only 1 issue is unblocked, it dispatches a single worker lane. Lanes send questions to the meta session, which answers from docs or escalates to the owner.
 6. Out-of-scope work discovered along the way becomes a new backlog item, never extra scope.
 7. No AI attribution in commits or PRs.
 

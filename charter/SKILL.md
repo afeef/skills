@@ -31,6 +31,7 @@ Inspect the repository before writing any file:
 5. **Smart 2-tier CI on `[self-hosted, linux, x64]`:** Fast per-PR CI (`gitleaks` + affected-path lint/format/type/import/unit checks only, <5-10 min; no cloud cache upload overhead on persistent runners) + Nightly full E2E/Docker build suite.
 6. **Protected `main`:** Install local `pre-push` hook blocking `main` and enforce PR + green CI. Even the initial charter, retrofit, or amendment lands via a PR.
 7. **Confirm per-issue implementation workflow:** Ask the owner during `charter` which per-issue workflow this repo uses (**Superpowers** starting from `superpowers:brainstorming` through its full flow, **SpecKit**, or another spec+TDD workflow), record the confirmed choice in `docs/charter.md` and `docs/stack.md`, and bind it in `docs/ground-rules.md`.
+8. **Meta-session parallel orchestration:** A dedicated **meta session** orchestrates milestone delivery across isolated worker lanes in dependency waves and never writes feature code directly. When 2+ independent issues are unblocked, it dispatches them in parallel worker lanes (one worktree/branch/PR per issue); when 1 issue is unblocked, it dispatches a single worker lane. The meta session answers lane questions (or escalates to the owner), merges green up-to-date PRs sequentially into `main`, verifies immediate post-merge worktree + Docker cleanup, updates `docs/memory/MEMORY.md`, and kicks off `integrate` on `<M>-INT` once all feature lanes merge.
 
 ## Required Output Contract
 
@@ -53,6 +54,7 @@ Inspect the repository before writing any file:
 | "Install a non-default 3rd-party SDK or library without asking" | Anything outside the default stack goes in `docs/stack.md` **Open** with options + a pick until confirmed. |
 | "Quick edit on `main` — a worktree is overkill" | Always work in a worktree and clean up its branch + Docker containers/volumes/networks after merge. |
 | "Leave the merged lane Docker stack running in case we need it" | Leaked lane stacks waste RAM, crash-loop, and exhaust Docker subnets. Tear down every merged lane immediately. |
+| "Behind schedule — code multiple issues sequentially in this session instead of orchestrating parallel lanes" | Collapsing meta and lane roles into one session serializes independent work and mixes orchestration with feature code. Dispatch unblocked issues in parallel worker lanes; keep the meta session strictly for orchestration, Q&A, merges, and cleanup. |
 | "Push the initial scaffold straight to `main`" | Bypasses CI verification of the rails. Always land via PR #1. |
 | "Run the full E2E + Docker matrix on every PR" | Hour-long PRs bog down runners and stall lanes. Affected checks on PR; full suite nightly. |
 | "Delete the old brownfield `docker-compose.yml` right away" | Breaks live dev workflows. Run Gap Audit first and retrofit non-breakingly via PR. |

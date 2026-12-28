@@ -11,10 +11,10 @@ Versioned here and symlinked into `~/.agents/skills/`, `~/.claude/skills/`, and 
 This repository codifies a repeatable, end-to-end Agile delivery methodology that works on **both brand-new (Greenfield) projects and existing (Brownfield) repositories**:
 
 ```text
-  [1] charter   ──►  [2] blueprint   ──►  (Per-Issue Delivery)  ──►  [3] integrate  ──►  [4] launch
-  Repo rails &       Clickable web/        Superpowers, SpecKit,      Wire <M>-INT:       Prod CI/CD,
-  constitution       mockup -> PNGs ->     or chosen workflow         env vars, live      SEO/AEO audit,
-  (once/retrofit)    screenshot issues     (mock-first, fast PRs)     3rd-party, hosting  marketing-stack
+  [1] charter   ──►  [2] blueprint   ──►  (Meta → Parallel Lanes) ──►  [3] integrate  ──►  [4] launch
+  Repo rails &       Clickable web/        Isolated worktrees in        Wire <M>-INT:       Prod CI/CD, NFRs,
+  constitution       mockup -> PNGs ->     dependency waves             env vars, live      observability, SEO,
+  (once/retrofit)    screenshot issues     (mock-first, fast PRs)       3rd-party, hosting  marketing-stack
 ```
 
 | Skill | Cadence | Purpose |
@@ -36,12 +36,12 @@ This repository codifies a repeatable, end-to-end Agile delivery methodology tha
 
 ### Starting a New Project (Greenfield)
 1. **Charter**: Open a session in the new repo with your brief, SRS, or reference screenshots:
-   > *"Run `charter` on this repo using this brief. Ask me to confirm `docs/stack.md` and our per-issue workflow before opening PR #1."*
+   > *"Run `charter` on this repo using this brief. Confirm our per-issue workflow (and any stack overrides or project-specific tools) before opening PR #1."*
 2. **Blueprint (M1)**: After the charter PR merges:
    > *"Run `blueprint` for Milestone 1. Build the clickable `web/` mockup first and stop for my approval before taking screenshots or creating backlog issues."*
-3. **Feature Delivery**: Run lanes per GitHub issue using the workflow you chose in `charter` (e.g., Superpowers starting from `brainstorming` through its full flow, or SpecKit).
+3. **Feature Delivery (Meta Session → Parallel Lanes)**: Keep a dedicated **meta session** orchestrating unblocked GitHub issues in parallel isolated worktree lanes (in dependency waves), each executing the workflow you chose in `charter` (e.g., Superpowers starting from `brainstorming` through its full flow, or SpecKit). The meta session answers lane questions, merges green PRs, and enforces post-merge worktree + Docker cleanup.
 4. **Integrate (`M1-INT`)**: Once all M1 feature issues are merged:
-   > *"Run `integrate` on `M1-INT`. Confirm `docs/stack.md` hosting/3rd-party choices with me before provisioning or going live."*
+   > *"Run `integrate` on `M1-INT`. Confirm hosting and 3rd-party choices with me before provisioning or going live."*
 5. **Launch**: Right after production deployment:
    > *"Run `launch` for `<domain>`. Onboard it into `afeef/marketing-stack` and run the full Day-1 SEO/AEO and email-DNS audit."*
 
@@ -98,7 +98,7 @@ git -C ~/Workspace/skills pull
 1. **Save real slip-ups**: Whenever an agent skips a gate, invents an excuse, or makes a mistake on a real project, copy the exact excuse/behavior.
 2. **Run a post-milestone retro** in `~/Workspace/skills`:
    > *"Use `superpowers:writing-skills` to review our last milestone in `~/Workspace/<project>` against `<skill-name>`. Write a RED pressure test reproducing the slip-up we saw, update the skill minimally, verify GREEN, and commit."*
-3. **Sync servers**: Push to `afeef/skills`, then run `git -C ~/Workspace/skills pull` across your development machines and servers.
+3. **Install / update where needed**: Merge via PR into `afeef/skills`; install or update explicitly on whichever machine you choose using `./install.sh` (or `git -C ~/Workspace/skills pull`).
 
 ### For Agents (Mandatory `superpowers:writing-skills` TDD Protocol)
 Never edit a skill blindly — follow **RED → GREEN → REFACTOR** for every change:
@@ -116,4 +116,4 @@ Never edit a skill blindly — follow **RED → GREEN → REFACTOR** for every c
    - Re-run the exact same scenario in a fresh subagent **with** the updated skill and verify full compliance.
 3. **REFACTOR (Close loopholes & deploy)**:
    - If the GREEN test reveals a new rationalization or edge case, tighten the rule and re-test.
-   - Commit with a clear message (`feat(<skill>): ...` or `fix(<skill>): ...`), push to `afeef/skills`, and sync `~/Workspace/skills` across your machines.
+   - Commit with a clear message (`feat(<skill>): ...` or `fix(<skill>): ...`), open a PR into `afeef/skills`, and let each machine opt in via `./install.sh` (or `git -C ~/Workspace/skills pull`).
