@@ -6,7 +6,7 @@
 These bind every session. Propose changes in a PR; the owner decides.
 
 ## How work is organised
-1. One item = one backlog file (`docs/backlog/items/<ID>.md`) = one GitHub issue = one lane = one git worktree = one branch (`<ID>-<slug>`) = one PR.
+1. **Always work in an isolated git worktree:** One item = one backlog file (`docs/backlog/items/<ID>.md`) = one GitHub issue = one lane = one git worktree = one branch (`<ID>-<slug>`) = one PR. Never work directly on `main`.
 2. **Use the confirmed defaults in `docs/stack.md` without re-asking.** Ask the owner only for overrides or genuinely non-default/project-specific tools, libraries, or services (give options and a pick, then log confirmed choices in `docs/stack.md`).
 3. Every milestone starts with `blueprint`: approved E2E clickable mockup in `web/` -> Playwright screenshots in `docs/mockups/` -> screenshot-backed backlog issues + `<M>-INT`.
 4. Per-issue implementation follows the workflow confirmed in `docs/stack.md` (e.g., **Superpowers** starting from `superpowers:brainstorming` through its full flow, **SpecKit**, or another owner-approved workflow). Every workflow must still produce an approved spec, draft PR, automated tests, and passing `make check`.
@@ -22,7 +22,7 @@ These bind every session. Propose changes in a PR; the owner decides.
 10. Never push to `main`. The meta session merges when CI is green and the branch is up to date with `main`.
 11. Secrets never enter git. List every setting in `.env.example` with blank/dummy values.
 12. Production deploys, spending money, and contacting external people/companies always require explicit owner approval.
-13. After merging a lane PR, the meta session removes that lane worktree, local branch, and per-lane Docker stack (containers, volumes, network, built images for that lane project name only — never run a global `docker prune`).
+13. **Mandatory post-merge cleanup:** Immediately after merging any PR, remove its git worktree, delete its local branch, and tear down every Docker container, volume, network, and built image created for that worktree/lane (verify nothing is uncommitted or missing from `main` first; scope strictly to that lane project name — never run a global `docker prune`).
 
 ## User Interface
 14. Use `shadcn/ui` components first, then approved open-source blocks. Ask before adding a new block source.
