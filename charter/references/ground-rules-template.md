@@ -7,7 +7,7 @@ These bind every session. Propose changes in a PR; the owner decides.
 
 ## How work is organised
 1. One item = one backlog file (`docs/backlog/items/<ID>.md`) = one GitHub issue = one lane = one git worktree = one branch (`<ID>-<slug>`) = one PR.
-2. **Ask the owner before choosing any tool, library, framework or service.** Give options and a pick, then wait. Confirmed choices live in `docs/stack.md`; never re-ask confirmed ones.
+2. **Use the confirmed defaults in `docs/stack.md` without re-asking.** Ask the owner only for overrides or genuinely non-default/project-specific tools, libraries, or services (give options and a pick, then log confirmed choices in `docs/stack.md`).
 3. Every milestone starts with `blueprint`: approved E2E clickable mockup in `web/` -> Playwright screenshots in `docs/mockups/` -> screenshot-backed backlog issues + `<M>-INT`.
 4. Per-issue implementation follows the workflow confirmed in `docs/stack.md` (e.g., **Superpowers** starting from `superpowers:brainstorming` through its full flow, **SpecKit**, or another owner-approved workflow). Every workflow must still produce an approved spec, draft PR, automated tests, and passing `make check`.
 5. Lanes send questions to the meta session. It answers from docs or escalates to the owner.
