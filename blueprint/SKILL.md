@@ -41,6 +41,9 @@ Turns a project plan, brief, or reference screenshots for a milestone into an **
 | "Build a quick throwaway HTML/Figma prototype outside `web/`" | Throwaway prototypes get rebuilt from scratch. Build in real `web/` with `shadcn/ui` + fixtures. |
 | "Custom CSS Modules are faster for this form" | Custom CSS drifts across lanes. Use `shadcn/ui` + approved OSS blocks unless explicitly waived. |
 | "Rebuild existing live production screens as mockups too" | Wastes time and risks breaking live UI. Mock only new/unbuilt screens unless replatforming. |
+| "Behind schedule — just code the synced issues sequentially in this session instead of spinning up parallel lanes" | The meta session orchestrates parallel worker lanes in dependency waves (one worktree/PR per issue) and never writes feature code directly. |
 
 ## Handoff
-Once issues are synced to GitHub, feature lanes execute per-issue (default: **Superpowers** from `superpowers:brainstorming` through its full flow, or an alternative spec+TDD workflow obeying `docs/ground-rules.md`). When all feature issues in the milestone are merged, run **`integrate`** on `<M>-INT`.
+Once issues are synced to GitHub, the **meta session** orchestrates parallel development in dependency waves:
+- Whenever 2+ independent issues are unblocked, the meta session dispatches them in parallel isolated worker lanes (one worktree/branch/PR per issue, each running the confirmed per-issue workflow from `docs/stack.md` — default **Superpowers** from `superpowers:brainstorming` through its full flow). When only 1 issue is unblocked, it dispatches a single worker lane.
+- The meta session never writes feature code directly; it answers lane questions (or escalates to the owner), merges green up-to-date PRs sequentially into `main`, verifies immediate post-merge worktree + Docker cleanup, updates `docs/memory/MEMORY.md`, and runs **`integrate`** on `<M>-INT` once all milestone feature lanes are merged.

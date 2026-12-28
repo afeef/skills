@@ -39,7 +39,7 @@ This repository codifies a repeatable, end-to-end Agile delivery methodology tha
    > *"Run `charter` on this repo using this brief. Ask me to confirm `docs/stack.md` and our per-issue workflow before opening PR #1."*
 2. **Blueprint (M1)**: After the charter PR merges:
    > *"Run `blueprint` for Milestone 1. Build the clickable `web/` mockup first and stop for my approval before taking screenshots or creating backlog issues."*
-3. **Feature Delivery**: Run lanes per GitHub issue using the workflow you chose in `charter` (e.g., Superpowers starting from `brainstorming` through its full flow, or SpecKit).
+3. **Feature Delivery (Meta Session → Parallel Lanes)**: Keep a dedicated **meta session** orchestrating unblocked GitHub issues in parallel isolated worktree lanes (in dependency waves), each executing the workflow you chose in `charter` (e.g., Superpowers starting from `brainstorming` through its full flow, or SpecKit). The meta session answers lane questions, merges green PRs, and enforces post-merge worktree + Docker cleanup.
 4. **Integrate (`M1-INT`)**: Once all M1 feature issues are merged:
    > *"Run `integrate` on `M1-INT`. Confirm `docs/stack.md` hosting/3rd-party choices with me before provisioning or going live."*
 5. **Launch**: Right after production deployment:
