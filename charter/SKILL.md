@@ -36,7 +36,7 @@ Inspect the repository before writing any file:
 
 | Artifact | Required Contents | Reference |
 | --- | --- | --- |
-| `docs/charter.md` | Purpose, goals/non-goals, numbered Core Principles (`NON-NEGOTIABLE` + rationale), Constraints & Compliance, Milestones (ending in `<M>-INT`), Governance + SemVer footer | [charter-template.md](references/charter-template.md) |
+| `docs/charter.md` | Purpose, goals/non-goals, Constraints & Compliance, Milestones (ending in `<M>-INT`), delivery workflow, Governance + SemVer footer (rules/principles live in `docs/ground-rules.md`) | [charter-template.md](references/charter-template.md) |
 | `docs/stack.md` | Pre-filled **Confirmed** from owner defaults (override on request) + **Open** for project-specific 3rd-party/non-default choices only | [stack-and-architecture.md](references/stack-and-architecture.md) |
 | `docs/ground-rules.md` | Meta vs. Lane roles, mandatory worktree + post-merge infra cleanup, mock-first rule, strict UI rule | [ground-rules-template.md](references/ground-rules-template.md) |
 | `CLAUDE.md` | Read-first order (starting with `docs/charter.md` & `docs/ground-rules.md`), Meta/Lane roles, `Makefile` commands, domain boundaries | [ground-rules-template.md](references/ground-rules-template.md) |
