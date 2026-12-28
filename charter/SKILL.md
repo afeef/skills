@@ -17,7 +17,7 @@ Inspect the repository before writing any file:
 
 ## Mandatory Gates (Non-Negotiable)
 
-1. **No unilateral stack picks:** Every undecided library, framework, DB, proxy, hosting provider, or 3rd-party service goes into `docs/stack.md` under **Open** with options + a recommendation. Wait for explicit owner confirmation before moving to **Confirmed** or installing it.
+1. **Default stack first, ask only for overrides and project-specific choices:** Pre-populate `docs/stack.md` **Confirmed** with the owner standard default stack (see [stack-and-architecture.md](references/stack-and-architecture.md)) and ask once only for **overrides** (e.g., Edge Cloudflare Workers/Hono/D1 track instead of FastAPI/Postgres). Put only genuinely **project-specific / non-default** choices (payment gateway, supplier APIs, non-standard libraries) under **Open** with options + a pick, and never install an Open item without owner confirmation.
 2. **Gateway-fronted, worktree-isolated local Docker Compose:** Route all local services behind **Caddy** (default) or **Kong** (if confirmed). Never hardcode host ports (`5432:5432`) so parallel worktree lanes never collide. Design storage (local S3/SeaweedFS -> Cloudflare R2), stateless web (`web/` -> Vercel/Cloudflare Workers), and async jobs (outbox/queue) so production maximizes Cloudflare compute to keep costs low.
 3. **Mock-first feature lanes:** Bind `docs/ground-rules.md` so feature PRs never require live 3rd-party credentials or external APIs. All real 3rd-party/env wiring is deferred to each milestone final `<M>-INT` issue (executed with `integrate`).
 4. **Smart 2-tier CI on `[self-hosted, linux, x64]`:** Fast per-PR CI (`gitleaks` + affected-path lint/format/type/import/unit checks only, <5-10 min; no cloud cache upload overhead on persistent runners) + Nightly full E2E/Docker build suite.
@@ -29,7 +29,7 @@ Inspect the repository before writing any file:
 | Artifact | Required Contents | Reference |
 | --- | --- | --- |
 | `docs/project-plan.md` | Goals, non-goals, milestones (each ending in `<M>-INT`) | Intake |
-| `docs/stack.md` | **Confirmed** (with dates) + **Open** (options + recommendation; default prod split: Cloudflare + Vercel + consolidated Dokploy VPS) | [stack-and-architecture.md](references/stack-and-architecture.md) |
+| `docs/stack.md` | Pre-filled **Confirmed** from owner defaults (override on request) + **Open** for project-specific 3rd-party/non-default choices only | [stack-and-architecture.md](references/stack-and-architecture.md) |
 | `docs/ground-rules.md` | Meta vs. Lane roles, mock-first rule, strict UI rule, clean per-lane Docker teardown | [ground-rules-template.md](references/ground-rules-template.md) |
 | `CLAUDE.md` | Read-first order, Meta/Lane roles, `Makefile` commands, domain boundaries | [ground-rules-template.md](references/ground-rules-template.md) |
 | `docs/memory/MEMORY.md` | Cross-lane shared facts index (`- [Title](file.md): summary`) | [ground-rules-template.md](references/ground-rules-template.md) |
@@ -41,7 +41,8 @@ Inspect the repository before writing any file:
 
 | Excuse | Reality |
 | --- | --- |
-| "Owner named 5 tools in the prompt, install them now" | Brief mentions are not confirmed stack records. Log in `docs/stack.md` and wait for confirmation. |
+| "Ask the owner to re-confirm Next.js, FastAPI, Postgres, Caddy, and gitleaks from scratch" | Those are already the owner default stack. Pre-fill them in `docs/stack.md` and ask only for overrides or project-specific Open tools. |
+| "Install a non-default 3rd-party SDK or library without asking" | Anything outside the default stack goes in `docs/stack.md` **Open** with options + a pick until confirmed. |
 | "Push the initial scaffold straight to `main`" | Bypasses CI verification of the rails. Always land via PR #1. |
 | "Run the full E2E + Docker matrix on every PR" | Hour-long PRs bog down runners and stall lanes. Affected checks on PR; full suite nightly. |
 | "Delete the old brownfield `docker-compose.yml` right away" | Breaks live dev workflows. Run Gap Audit first and retrofit non-breakingly via PR. |
