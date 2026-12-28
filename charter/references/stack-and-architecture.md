@@ -14,6 +14,8 @@ Standard defaults are pre-confirmed below; ask the owner only for overrides or i
 | --- | --- | --- |
 | Frontend (`web/`) | Next.js (App Router, TypeScript), Tailwind CSS, shadcn/ui + approved OSS blocks, pnpm, Vitest, Playwright | YYYY-MM-DD |
 | Backend (`api/`, Docker track) | Python 3.13, FastAPI, Pydantic, SQLAlchemy + Alembic, uv, ruff, pyright, import-linter, pytest | YYYY-MM-DD |
+| Python scripts & CLIs | Typer (`typer-cli`) + Pydantic (all Python scripts/CLIs) | YYYY-MM-DD |
+| Python AI agents | PydanticAI (`pydantic-ai`) + Pydantic | YYYY-MM-DD |
 | Database (Docker track) | PostgreSQL | YYYY-MM-DD |
 | Local dev & gateway | Worktree-isolated Docker Compose behind Caddy reverse-proxy gateway | YYYY-MM-DD |
 | Local mocks | Mailpit (email), SeaweedFS (S3-compatible object storage), mock connector interfaces | YYYY-MM-DD |
