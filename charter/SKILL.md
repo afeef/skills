@@ -50,7 +50,7 @@ Inspect the repository before writing any file:
 
 | Excuse | Reality |
 | --- | --- |
-| "Ask the owner to re-confirm Next.js, FastAPI, Postgres, Caddy, and gitleaks from scratch" | Those are already the owner default stack. Pre-fill them in `docs/stack.md` and ask only for overrides or project-specific Open tools. |
+| "Ask the owner to re-confirm Next.js, FastAPI, Pydantic, Typer, PydanticAI, Postgres, Caddy, and gitleaks from scratch" | Those are already the owner default stack. Pre-fill them in `docs/stack.md` and ask only for overrides or project-specific Open tools. |
 | "Install a non-default 3rd-party SDK or library without asking" | Anything outside the default stack goes in `docs/stack.md` **Open** with options + a pick until confirmed. |
 | "Quick edit on `main` — a worktree is overkill" | Always work in a worktree and clean up its branch + Docker containers/volumes/networks after merge. |
 | "Leave the merged lane Docker stack running in case we need it" | Leaked lane stacks waste RAM, crash-loop, and exhaust Docker subnets. Tear down every merged lane immediately. |
