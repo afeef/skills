@@ -52,16 +52,25 @@ When starting a new milestone (e.g., M2) on an existing live project:
 > *"Run `blueprint` for Milestone 2 only — leave existing live screens untouched."*
 
 ### Installing / Syncing on a Machine
+
+**Quick install (auto-detects Claude Code, Antigravity, Codex, Cursor, OpenCode + `~/.agents/skills`):**
 ```bash
-git clone git@github.com:afeef/skills.git ~/Workspace/skills
-for s in charter blueprint integrate launch; do
-  mkdir -p ~/.agents/skills ~/.claude/skills ~/.gemini/config/skills
-  ln -sfn "$HOME/Workspace/skills/$s" "$HOME/.agents/skills/$s"
-  ln -sfn "$HOME/Workspace/skills/$s" "$HOME/.claude/skills/$s"
-  ln -sfn "$HOME/Workspace/skills/$s" "$HOME/.gemini/config/skills/$s"
-done
+curl -fsSL https://raw.githubusercontent.com/afeef/skills/main/install.sh | bash
 ```
-To pull updates on any synced machine:
+
+**Or from a local clone:**
+```bash
+git clone https://github.com/afeef/skills.git ~/Workspace/skills
+cd ~/Workspace/skills
+./install.sh                              # Auto-detect installed agents & symlink
+./install.sh --agent claude,antigravity   # Target specific agent(s)
+./install.sh --agent all --copy           # Copy instead of symlink
+./install.sh --dry-run                    # Preview without changing anything
+./install.sh --uninstall                  # Cleanly remove installed skills
+```
+
+**Updating:**
+Because `./install.sh` symlinks by default, pulling updates immediately refreshes every linked agent:
 ```bash
 git -C ~/Workspace/skills pull
 ```
